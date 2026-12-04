@@ -3,51 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Medusa Movies - Çizgi Filmler & Animasyon</title>
+  <title>Çizgi & Dizi Arşivi</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px;
       font-family: Arial, sans-serif;
-      background: #11131a;
+      background: #0d1017;
+      color: #f3f4f6;
+    }
+    header {
+      background: #151924;
+      border-bottom: 1px solid #242b3d;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .baslik {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
       color: #ffffff;
     }
-    h1 {
-      font-size: 22px;
-      margin: 0 0 14px;
+    .baslik span {
+      color: #ef4444;
     }
-    .menu {
+    .sekmeler {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
-    .menu button {
-      padding: 8px 12px;
-      border: 1px solid #2c3347;
+    .sekme-btn {
+      padding: 8px 14px;
       border-radius: 6px;
-      background: #222736;
-      color: #ffffff;
+      border: 1px solid #2b3348;
+      background: #1e2433;
+      color: #e5e7eb;
       font-size: 13px;
       cursor: pointer;
     }
-    .menu button.aktif {
-      background: #e11d48;
-      border-color: #e11d48;
+    .sekme-btn.aktif {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
       font-weight: bold;
     }
-    .arama-kutu {
-      margin-bottom: 18px;
-    }
-    .arama-kutu input {
+    .arama input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 6px;
-      border: 1px solid #333a4f;
-      background: #1a1f2e;
-      color: #ffffff;
+      border: 1px solid #2b3348;
+      background: #0e121a;
+      color: #fff;
       font-size: 14px;
+    }
+    main {
+      padding: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
     .grid {
       display: grid;
@@ -55,156 +70,251 @@
       gap: 12px;
     }
     .kart {
-      background: #181c28;
-      border: 1px solid #2a3042;
+      background: #161b26;
+      border: 1px solid #252c3d;
       border-radius: 8px;
       overflow: hidden;
+      cursor: pointer;
     }
     .kart img {
       width: 100%;
       height: 220px;
       object-fit: cover;
       display: block;
-      background: #0d0f14;
+      background: #0b0e14;
     }
-    .icerik {
+    .kart-bilgi {
       padding: 10px;
+    }
+    .etiket {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #242c40;
+      color: #93c5fd;
+      margin-bottom: 6px;
     }
     .ad {
       font-size: 14px;
       font-weight: bold;
+      line-height: 1.3;
       margin-bottom: 4px;
     }
-    .bilgi {
+    .yil {
       font-size: 12px;
       color: #9ca3af;
-      margin-bottom: 6px;
     }
-    .ozet {
-      font-size: 12px;
+    .modal-arka {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 50;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-arka.acik {
+      display: flex;
+    }
+    .modal-kutu {
+      background: #161b26;
+      border: 1px solid #2d364d;
+      border-radius: 10px;
+      max-width: 460px;
+      width: 100%;
+      padding: 16px;
+      position: relative;
+    }
+    .kapat-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: #273045;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .modal-kutu h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      padding-right: 36px;
+    }
+    .modal-kutu p {
+      font-size: 13px;
+      line-height: 1.5;
       color: #d1d5db;
-      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+    .bolum-not {
+      font-size: 12px;
+      color: #fca5a5;
+      background: #26161b;
+      border: 1px solid #4c222b;
+      padding: 8px 10px;
+      border-radius: 6px;
     }
   </style>
 </head>
 <body>
 
-  <h1>Medusa Movies — Çizgi Filmler & Animasyon</h1>
+  <header>
+    <div class="baslik">ÇİZGİ & <span>DİZİ</span></div>
+    <div class="sekmeler" id="sekmeListesi">
+      <button type="button" class="sekme-btn aktif" data-tur="Tümü">Tümü</button>
+      <button type="button" class="sekme-btn" data-tur="Çizgi Film">Çizgi Filmler</button>
+      <button type="button" class="sekme-btn" data-tur="Çizgi Dizi">Çizgi Diziler</button>
+    </div>
+    <div class="arama">
+      <input type="text" id="aramaKutusu" placeholder="Çizgi film veya çizgi dizi ara...">
+    </div>
+  </header>
 
-  <div class="menu" id="kategoriMenu">
-    <button type="button" class="aktif" data-kat="Tümü">Tümü</button>
-    <button type="button" data-kat="Aksiyon & Bilim Kurgu">Aksiyon & Bilim Kurgu</button>
-    <button type="button" data-kat="Mizah & Fantastik">Mizah & Fantastik</button>
-    <button type="button" data-kat="Anime">Anime</button>
+  <main>
+    <div class="grid" id="icerikGrid"></div>
+  </main>
+
+  <div class="modal-arka" id="detayModal">
+    <div class="modal-kutu">
+      <button type="button" class="kapat-btn" id="kapatBtn">X</button>
+      <div class="etiket" id="modalTur"></div>
+      <h2 id="modalBaslik"></h2>
+      <p id="modalOzet"></p>
+      <div class="bolum-not" id="modalBilgi"></div>
+    </div>
   </div>
-
-  <div class="arama-kutu">
-    <input type="text" id="aramaInput" placeholder="Çizgi film veya anime ara...">
-  </div>
-
-  <div class="grid" id="listeGrid"></div>
 
   <script>
-    const FILMLER = [
+    const ICERIKLER = [
       {
         ad: "Örümcek-Adam: Örümcek Evreninde",
+        tur: "Çizgi Film",
         yil: "2018",
-        kat: "Aksiyon & Bilim Kurgu",
         afis: "https://image.tmdb.org/t/p/w500/iiZZdoqEYBv6id8su7ImL0oCbD0.jpg",
-        ozet: "Miles Morales, çoklu evrenin açılmasıyla farklı boyutlardan gelen Örümcek-Adamlarla bir araya gelir."
-      },
-      {
-        ad: "Örümcek-Adam: Örümcek Evrenine Geçiş",
-        yil: "2023",
-        kat: "Aksiyon & Bilim Kurgu",
-        afis: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
-        ozet: "Miles Morales, Gwen Stacy ve yeni Örümcek Topluluğu ile karşı karşıya gelir."
+        ozet: "Miles Morales, çoklu evrenin açılmasıyla farklı boyutlardan gelen Örümcek-Adamlarla bir araya gelir.",
+        bilgi: "Tür: Animasyon / Aksiyon • Süre: 117 dk"
       },
       {
         ad: "WALL-E",
+        tur: "Çizgi Film",
         yil: "2008",
-        kat: "Aksiyon & Bilim Kurgu",
         afis: "https://image.tmdb.org/t/p/w500/hbhB0yW1ZB38csKpRTpXYGOXMK2.jpg",
-        ozet: "Terk edilmiş Dünya'da çöp toplayan küçük robot WALL-E, keşif robotu EVE ile uzay macerasına çıkar."
-      },
-      {
-        ad: "İnanılmaz Aile",
-        yil: "2004",
-        kat: "Aksiyon & Bilim Kurgu",
-        afis: "https://image.tmdb.org/t/p/w500/2Lqa3hxH9fAu6H8o0Z4nR0z7h6n.jpg",
-        ozet: "Emekliye ayrılmış süper kahraman aile, gizli bir görevle yeniden sahneye döner."
-      },
-      {
-        ad: "Shrek 2",
-        yil: "2004",
-        kat: "Mizah & Fantastik",
-        afis: "https://image.tmdb.org/t/p/w500/2yugv2n7H2kU0H8y5h9qN5g0h7M.jpg",
-        ozet: "Shrek ve Fiona krallığı ziyaret ederken Çizmeli Kedi ve yeni sürprizlerle karşılaşır."
+        ozet: "Terk edilmiş Dünya'da çöp toplayan küçük robot WALL-E, keşif robotu EVE ile uzay macerasına çıkar.",
+        bilgi: "Tür: Animasyon / Bilim Kurgu • Süre: 98 dk"
       },
       {
         ad: "Kung Fu Panda",
+        tur: "Çizgi Film",
         yil: "2008",
-        kat: "Mizah & Fantastik",
         afis: "https://image.tmdb.org/t/p/w500/wWt4JYXTg5k3gGKvja566FfBnz3.jpg",
-        ozet: "Sakar ve kung fu hayranı panda Po, beklenmedik şekilde Ejderha Savaşçısı seçilir."
-      },
-      {
-        ad: "Senin Adın",
-        yil: "2016",
-        kat: "Anime",
-        afis: "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg",
-        ozet: "Birbirini tanımayan iki gencin rüyalarında beden değiştirmesiyle başlayan gizemli hikaye."
+        ozet: "Sakar ve kung fu hayranı panda Po, beklenmedik şekilde Ejderha Savaşçısı seçilir.",
+        bilgi: "Tür: Animasyon / Komedi • Süre: 92 dk"
       },
       {
         ad: "Ruhların Kaçışı",
+        tur: "Çizgi Film",
         yil: "2001",
-        kat: "Anime",
         afis: "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
-        ozet: "Gizemli dünyaya giren Chihiro, ailesini kurtarmak için ruhlar hamamında çalışmaya başlar."
+        ozet: "Gizemli dünyaya giren Chihiro, ailesini kurtarmak için ruhlar hamamında çalışmaya başlar.",
+        bilgi: "Tür: Anime / Fantastik • Süre: 125 dk"
+      },
+      {
+        ad: "Avatar: Son Havabükücü",
+        tur: "Çizgi Dizi",
+        yil: "2005",
+        afis: "https://image.tmdb.org/t/p/w500/cHFZA8Tlv03nKTGXRoQsyZUXmLw.jpg",
+        ozet: "Dört elementi bükebilen son Avatar Aang, Ateş Ulusu'nun savaşına son vermek için yola çıkar.",
+        bilgi: "3 Sezon • 61 Bölüm"
+      },
+      {
+        ad: "Rick and Morty",
+        tur: "Çizgi Dizi",
+        yil: "2013",
+        afis: "https://image.tmdb.org/t/p/w500/gdIrmftixw44tTO9Y3ly3u65K7T.jpg",
+        ozet: "Dahi ama alkolik bilim insanı Rick ile torunu Morty, farklı boyutlarda tehlikeli maceralara atılır.",
+        bilgi: "Bilim Kurgu / Komedi • Çok Sezonlu Dizi"
+      },
+      {
+        ad: "Adventure Time",
+        tur: "Çizgi Dizi",
+        yil: "2010",
+        afis: "https://image.tmdb.org/t/p/w500/qk3eQ8jW5g0f0wY6n7S5f9t1Z8M.jpg",
+        ozet: "Finn ve sihirli köpeği Jake, Ooo Diyarı'nda garip yaratıklar ve maceralarla karşılaşır.",
+        bilgi: "Fantastik / Macera • 10 Sezon"
+      },
+      {
+        ad: "Regular Show",
+        tur: "Çizgi Dizi",
+        yil: "2010",
+        afis: "https://image.tmdb.org/t/p/w500/m1m0g0k6m5p5w2x9y4z7a1b3c5d.jpg",
+        ozet: "Park görevlisi alakarga Mordecai ve rakun Rigby'nin sıradan bir iş gününün nasıl absürt olaylara dönüştüğünü anlatır.",
+        bilgi: "Komedi / Fantastik • 8 Sezon"
       }
     ];
 
-    let aktifKat = "Tümü";
-    const grid = document.getElementById("listeGrid");
-    const aramaInput = document.getElementById("aramaInput");
-    const butonlar = document.querySelectorAll("#kategoriMenu button");
+    let seciliTur = "Tümü";
+    const grid = document.getElementById("icerikGrid");
+    const aramaKutusu = document.getElementById("aramaKutusu");
+    const sekmeBtnler = document.querySelectorAll("#sekmeListesi button");
+    const modal = document.getElementById("detayModal");
+    const kapatBtn = document.getElementById("kapatBtn");
 
-    function ciz() {
-      const aranan = aramaInput.value.trim().toLowerCase();
-      const filtrelenmis = FILMLER.filter(f => {
-        const katUygun = aktifKat === "Tümü" || f.kat === aktifKat;
-        const adUygun = !aranan || f.ad.toLowerCase().includes(aranan);
-        return katUygun && adUygun;
+    function listele() {
+      const aranan = aramaKutusu.value.trim().toLowerCase();
+      const sonuclar = ICERIKLER.filter(item => {
+        const turUygun = seciliTur === "Tümü" || item.tur === seciliTur;
+        const adUygun = !aranan || item.ad.toLowerCase().includes(aranan);
+        return turUygun && adUygun;
       });
 
-      if (!filtrelenmis.length) {
-        grid.innerHTML = "<p>Uygun çizgi film bulunamadı.</p>";
+      if (!sonuclar.length) {
+        grid.innerHTML = "<p>Aramaya uygun çizgi film veya dizi bulunamadı.</p>";
         return;
       }
 
-      grid.innerHTML = filtrelenmis.map(f => `
-        <div class="kart">
-          <img src="${f.afis}" alt="${f.ad}" loading="lazy">
-          <div class="icerik">
-            <div class="ad">${f.ad}</div>
-            <div class="bilgi">${f.kat} • ${f.yil}</div>
-            <div class="ozet">${f.ozet}</div>
+      grid.innerHTML = sonuclar.map((item, idx) => `
+        <div class="kart" data-idx="${idx}">
+          <img src="${item.afis}" alt="${item.ad}" loading="lazy">
+          <div class="kart-bilgi">
+            <div class="etiket">${item.tur}</div>
+            <div class="ad">${item.ad}</div>
+            <div class="yil">${item.yil}</div>
           </div>
         </div>
       `).join("");
+
+      document.querySelectorAll(".kart").forEach(kart => {
+        kart.addEventListener("click", () => {
+          const secilen = sonuclar[Number(kart.dataset.idx)];
+          document.getElementById("modalTur").textContent = `${secilen.tur} • ${secilen.yil}`;
+          document.getElementById("modalBaslik").textContent = secilen.ad;
+          document.getElementById("modalOzet").textContent = secilen.ozet;
+          document.getElementById("modalBilgi").textContent = secilen.bilgi;
+          modal.classList.add("acik");
+        });
+      });
     }
 
-    butonlar.forEach(btn => {
+    sekmeBtnler.forEach(btn => {
       btn.addEventListener("click", () => {
-        butonlar.forEach(b => b.classList.remove("aktif"));
+        sekmeBtnler.forEach(b => b.classList.remove("aktif"));
         btn.classList.add("aktif");
-        aktifKat = btn.dataset.kat;
-        ciz();
+        seciliTur = btn.dataset.tur;
+        listele();
       });
     });
 
-    aramaInput.addEventListener("input", ciz);
-    ciz();
+    aramaKutusu.addEventListener("input", listele);
+    kapatBtn.addEventListener("click", () => modal.classList.remove("acik"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("acik");
+    });
+
+    listele();
   </script>
 
 </body>
