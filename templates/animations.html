@@ -1,1 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çizgi Filmler & Animasyonlar</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+      background-color: #11131a;
+      color: #ffffff;
+    }
 
+    h1 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .ust-menu {
+      margin-bottom: 16px;
+    }
+
+    .ust-menu a {
+      display: inline-block;
+      padding: 8px 12px;
+      margin: 0 6px 6px 0;
+      background-color: #222736;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .ust-menu a.aktif {
+      background-color: #e11d48;
+    }
+
+    .arama-kutusu {
+      margin-bottom: 18px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .arama-kutusu input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #333a4f;
+      background-color: #1a1f2e;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #e11d48;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .filmler {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .kart {
+      background-color: #181c28;
+      border: 1px solid #2a3042;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .kart img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background-color: #0d0f14;
+    }
+
+    .kart-icerik {
+      padding: 10px;
+    }
+
+    .film-adi {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .film-bilgi {
+      font-size: 12px;
+      color: #a0a8bd;
+      margin-bottom: 6px;
+    }
+
+    .film-aciklama {
+      font-size: 12px;
+      color: #d4d9e6;
+      line-height: 1.4;
+    }
+
+    .ekleme-kutusu {
+      margin-top: 28px;
+      padding: 14px;
+      background-color: #181c28;
+      border: 1px solid #2a3042;
+      border-radius: 8px;
+    }
+
+    .ekleme-kutusu h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+
+    .ekleme-kutusu input,
+    .ekleme-kutusu select,
+    .ekleme-kutusu textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #333a4f;
+      background-color: #11141d;
+      color: #ffffff;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Çizgi Filmler & Animasyonlar</h1>
+
+  <div class="ust-menu">
+    <a href="/">Ana Sayfa</a>
+    {% for cat in categories %}
+      <a href="{{ url_for('animations_page', kategori=cat, q=search_q) }}"
+         class="{% if selected_cat == cat %}aktif{% endif %}">
+        {{ cat }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <form class="arama-kutusu" method="get" action="{{ url_for('animations_page') }}">
+    <input type="hidden" name="kategori" value="{{ selected_cat }}">
+    <input type="text" name="q" value="{{ search_q }}" placeholder="Çizgi film ara...">
+    <button type="submit">Ara</button>
+  </form>
+
+  <div class="filmler">
+    {% for item in items %}
+      <div class="kart">
+        {% if item.poster %}
+          <img src="{{ item.poster }}" alt="{{ item.title }}">
+        {% endif %}
+        <div class="kart-icerik">
+          <div class="film-adi">{{ item.title }}</div>
+          <div class="film-bilgi">{{ item.sub_category }} {% if item.year %}({{ item.year }}){% endif %}</div>
+          {% if item.description %}
+            <div class="film-aciklama">{{ item.description }}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <p>Henüz çizgi film bulunamadı.</p>
+    {% endfor %}
+  </div>
+
+  <div class="ekleme-kutusu">
+    <h2>Yeni Çizgi Film Ekle</h2>
+    <form method="post" action="{{ url_for('add_animation') }}">
+      <input type="text" name="title" placeholder="Film adı" required>
+      <input type="text" name="year" placeholder="Yıl (örnek: 2024)">
+      <select name="sub_category">
+        <option value="Aksiyon & Bilim Kurgu">Aksiyon & Bilim Kurgu</option>
+        <option value="Mizah & Fantastik">Mizah & Fantastik</option>
+        <option value="Anime">Anime</option>
+        <option value="Genel Animasyon">Genel Animasyon</option>
+      </select>
+      <input type="text" name="poster" placeholder="Afiş resim linki (https://...)">
+      <textarea name="description" rows="3" placeholder="Kısa açıklama"></textarea>
+      <button type="submit">Kaydet</button>
+    </form>
+  </div>
+
+</body>
+    </html>
