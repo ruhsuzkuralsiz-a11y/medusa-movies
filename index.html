@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medusa Movies - Çizgi Filmler & Animasyon</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+      background: #11131a;
+      color: #ffffff;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 14px;
+    }
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .menu button {
+      padding: 8px 12px;
+      border: 1px solid #2c3347;
+      border-radius: 6px;
+      background: #222736;
+      color: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .menu button.aktif {
+      background: #e11d48;
+      border-color: #e11d48;
+      font-weight: bold;
+    }
+    .arama-kutu {
+      margin-bottom: 18px;
+    }
+    .arama-kutu input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #333a4f;
+      background: #1a1f2e;
+      color: #ffffff;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .kart {
+      background: #181c28;
+      border: 1px solid #2a3042;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .kart img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #0d0f14;
+    }
+    .icerik {
+      padding: 10px;
+    }
+    .ad {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .bilgi {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+    .ozet {
+      font-size: 12px;
+      color: #d1d5db;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
 
+  <h1>Medusa Movies — Çizgi Filmler & Animasyon</h1>
+
+  <div class="menu" id="kategoriMenu">
+    <button type="button" class="aktif" data-kat="Tümü">Tümü</button>
+    <button type="button" data-kat="Aksiyon & Bilim Kurgu">Aksiyon & Bilim Kurgu</button>
+    <button type="button" data-kat="Mizah & Fantastik">Mizah & Fantastik</button>
+    <button type="button" data-kat="Anime">Anime</button>
+  </div>
+
+  <div class="arama-kutu">
+    <input type="text" id="aramaInput" placeholder="Çizgi film veya anime ara...">
+  </div>
+
+  <div class="grid" id="listeGrid"></div>
+
+  <script>
+    const FILMLER = [
+      {
+        ad: "Örümcek-Adam: Örümcek Evreninde",
+        yil: "2018",
+        kat: "Aksiyon & Bilim Kurgu",
+        afis: "https://image.tmdb.org/t/p/w500/iiZZdoqEYBv6id8su7ImL0oCbD0.jpg",
+        ozet: "Miles Morales, çoklu evrenin açılmasıyla farklı boyutlardan gelen Örümcek-Adamlarla bir araya gelir."
+      },
+      {
+        ad: "Örümcek-Adam: Örümcek Evrenine Geçiş",
+        yil: "2023",
+        kat: "Aksiyon & Bilim Kurgu",
+        afis: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+        ozet: "Miles Morales, Gwen Stacy ve yeni Örümcek Topluluğu ile karşı karşıya gelir."
+      },
+      {
+        ad: "WALL-E",
+        yil: "2008",
+        kat: "Aksiyon & Bilim Kurgu",
+        afis: "https://image.tmdb.org/t/p/w500/hbhB0yW1ZB38csKpRTpXYGOXMK2.jpg",
+        ozet: "Terk edilmiş Dünya'da çöp toplayan küçük robot WALL-E, keşif robotu EVE ile uzay macerasına çıkar."
+      },
+      {
+        ad: "İnanılmaz Aile",
+        yil: "2004",
+        kat: "Aksiyon & Bilim Kurgu",
+        afis: "https://image.tmdb.org/t/p/w500/2Lqa3hxH9fAu6H8o0Z4nR0z7h6n.jpg",
+        ozet: "Emekliye ayrılmış süper kahraman aile, gizli bir görevle yeniden sahneye döner."
+      },
+      {
+        ad: "Shrek 2",
+        yil: "2004",
+        kat: "Mizah & Fantastik",
+        afis: "https://image.tmdb.org/t/p/w500/2yugv2n7H2kU0H8y5h9qN5g0h7M.jpg",
+        ozet: "Shrek ve Fiona krallığı ziyaret ederken Çizmeli Kedi ve yeni sürprizlerle karşılaşır."
+      },
+      {
+        ad: "Kung Fu Panda",
+        yil: "2008",
+        kat: "Mizah & Fantastik",
+        afis: "https://image.tmdb.org/t/p/w500/wWt4JYXTg5k3gGKvja566FfBnz3.jpg",
+        ozet: "Sakar ve kung fu hayranı panda Po, beklenmedik şekilde Ejderha Savaşçısı seçilir."
+      },
+      {
+        ad: "Senin Adın",
+        yil: "2016",
+        kat: "Anime",
+        afis: "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg",
+        ozet: "Birbirini tanımayan iki gencin rüyalarında beden değiştirmesiyle başlayan gizemli hikaye."
+      },
+      {
+        ad: "Ruhların Kaçışı",
+        yil: "2001",
+        kat: "Anime",
+        afis: "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+        ozet: "Gizemli dünyaya giren Chihiro, ailesini kurtarmak için ruhlar hamamında çalışmaya başlar."
+      }
+    ];
+
+    let aktifKat = "Tümü";
+    const grid = document.getElementById("listeGrid");
+    const aramaInput = document.getElementById("aramaInput");
+    const butonlar = document.querySelectorAll("#kategoriMenu button");
+
+    function ciz() {
+      const aranan = aramaInput.value.trim().toLowerCase();
+      const filtrelenmis = FILMLER.filter(f => {
+        const katUygun = aktifKat === "Tümü" || f.kat === aktifKat;
+        const adUygun = !aranan || f.ad.toLowerCase().includes(aranan);
+        return katUygun && adUygun;
+      });
+
+      if (!filtrelenmis.length) {
+        grid.innerHTML = "<p>Uygun çizgi film bulunamadı.</p>";
+        return;
+      }
+
+      grid.innerHTML = filtrelenmis.map(f => `
+        <div class="kart">
+          <img src="${f.afis}" alt="${f.ad}" loading="lazy">
+          <div class="icerik">
+            <div class="ad">${f.ad}</div>
+            <div class="bilgi">${f.kat} • ${f.yil}</div>
+            <div class="ozet">${f.ozet}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    butonlar.forEach(btn => {
+      btn.addEventListener("click", () => {
+        butonlar.forEach(b => b.classList.remove("aktif"));
+        btn.classList.add("aktif");
+        aktifKat = btn.dataset.kat;
+        ciz();
+      });
+    });
+
+    aramaInput.addEventListener("input", ciz);
+    ciz();
+  </script>
+
+</body>
+</html>
