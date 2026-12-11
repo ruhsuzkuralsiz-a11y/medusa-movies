@@ -1,321 +1,454 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Çizgi & Dizi Arşivi</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medusa Animasyon Stüdyosu (1985)</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --border: #2a2f3f;
+      --accent: #6c5ce7;
+      --accent-hover: #5849c4;
+      --emerald: #00b894;
+      --text: #f1f2f6;
+      --muted: #9aa0b4;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0d1017;
-      color: #f3f4f6;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    header {
-      background: #151924;
-      border-bottom: 1px solid #242b3d;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .baslik {
-      font-size: 20px;
-      font-weight: bold;
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-    .baslik span {
-      color: #ef4444;
-    }
-    .sekmeler {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .sekme-btn {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid #2b3348;
-      background: #1e2433;
-      color: #e5e7eb;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .sekme-btn.aktif {
-      background: #ef4444;
-      border-color: #ef4444;
-      color: #fff;
-      font-weight: bold;
-    }
-    .arama input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid #2b3348;
-      background: #0e121a;
-      color: #fff;
-      font-size: 14px;
-    }
-    main {
+
+    body {
+      background: var(--bg);
+      color: var(--text);
       padding: 16px;
-      max-width: 1200px;
-      margin: 0 auto;
+      min-height: 100vh;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+
+    header h1 {
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: rgba(108, 92, 231, 0.2);
+      color: #a29bfe;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(108, 92, 231, 0.4);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
-    .kart {
-      background: #161b26;
-      border: 1px solid #252c3d;
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: #10131a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      background: #12151e;
+      transition: 0.2s;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+    }
+
+    .upload-box img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: none;
+      object-fit: contain;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: #222634;
+      color: #dfe4ea;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
       border-radius: 8px;
-      overflow: hidden;
+      font-size: 0.78rem;
       cursor: pointer;
     }
-    .kart img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-      background: #0b0e14;
+
+    .preset-btn:hover {
+      border-color: var(--emerald);
+      color: #55efc4;
     }
-    .kart-bilgi {
-      padding: 10px;
-    }
-    .etiket {
-      display: inline-block;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: #242c40;
-      color: #93c5fd;
-      margin-bottom: 6px;
-    }
-    .ad {
-      font-size: 14px;
-      font-weight: bold;
-      line-height: 1.3;
-      margin-bottom: 4px;
-    }
-    .yil {
-      font-size: 12px;
-      color: #9ca3af;
-    }
-    .modal-arka {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      z-index: 50;
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-arka.acik {
-      display: flex;
-    }
-    .modal-kutu {
-      background: #161b26;
-      border: 1px solid #2d364d;
-      border-radius: 10px;
-      max-width: 460px;
-      width: 100%;
-      padding: 16px;
-      position: relative;
-    }
-    .kapat-btn {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: #273045;
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4834d4);
       color: #fff;
       border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: bold;
+      width: 100%;
+      transition: 0.2s;
     }
-    .modal-kutu h2 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      padding-right: 36px;
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
-    .modal-kutu p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: #d1d5db;
-      margin: 0 0 12px;
+
+    .status {
+      font-size: 0.85rem;
+      color: #a29bfe;
+      background: rgba(108, 92, 231, 0.12);
+      border: 1px solid rgba(108, 92, 231, 0.3);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
     }
-    .bolum-not {
-      font-size: 12px;
-      color: #fca5a5;
-      background: #26161b;
-      border: 1px solid #4c222b;
-      padding: 8px 10px;
-      border-radius: 6px;
+
+    .video-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .btn-download {
+      display: inline-block;
+      text-align: center;
+      background: var(--emerald);
+      color: #0b1410;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>🎬 Medusa Animasyon</h1>
+      <span class="badge">1985 Stüdyo</span>
+    </header>
 
-  <header>
-    <div class="baslik">ÇİZGİ & <span>DİZİ</span></div>
-    <div class="sekmeler" id="sekmeListesi">
-      <button type="button" class="sekme-btn aktif" data-tur="Tümü">Tümü</button>
-      <button type="button" class="sekme-btn" data-tur="Çizgi Film">Çizgi Filmler</button>
-      <button type="button" class="sekme-btn" data-tur="Çizgi Dizi">Çizgi Diziler</button>
+    <!-- API Ayarı -->
+    <div class="card">
+      <label for="apiKey">fal.ai API Anahtarı (Tarayıcında Güvenle Saklanır)</label>
+      <input
+        type="password"
+        id="apiKey"
+        placeholder="Örn: key_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      />
+      <p class="hint">
+        API anahtarını bir kez yazdığında telefon tarayıcına otomatik kaydedilir. Videolar doğrudan fal.ai Image-to-Video motoruyla üretilir.
+      </p>
     </div>
-    <div class="arama">
-      <input type="text" id="aramaKutusu" placeholder="Çizgi film veya çizgi dizi ara...">
+
+    <!-- İlk Kare Yükleme -->
+    <div class="card">
+      <label>1. İlk Kare (Karakter veya Sahne Görseli)</label>
+      <div class="upload-box" id="uploadBox">
+        <div id="uploadText">📸 Görsel seçmek için dokun (PNG / JPG)</div>
+        <img id="previewImg" alt="Önizleme" />
+        <input type="file" id="imageInput" accept="image/*" hidden />
+      </div>
+
+      <!-- Hazır Senaryo İstemleri -->
+      <label>Hazır 1. Sezon Sahne İstemleri (Tek Tıkla Doldur)</label>
+      <div class="presets">
+        <button type="button" class="preset-btn" data-prompt="1985 retro 2D animated series style, the teenage boy slowly turns his head and narrows his eyes in alert curiosity, subtle breeze moving his dark brown hair and denim jacket, warm late afternoon light, smooth camera push-in, clean lineart">
+          Bölüm 1: Poyraz Keşif
+        </button>
+        <button type="button" class="preset-btn" data-prompt="1985 retro 2D animation style, stern professor in white lab coat holding a glowing green potion syringe leans forward carefully in a dark laboratory, emerald glow illuminating dry plant branches, smooth cinematic motion">
+          Bölüm 1: Kulkan.Ç İksir
+        </button>
+        <button type="button" class="preset-btn" data-prompt="1985 2D cartoon animation, blonde girl holds up a glowing green gem in a dark forest path at night, soft emerald light shimmering on faces, subtle wind in hair, clean cel shading, smooth motion">
+          Bölüm 1: Gece Mücevheri
+        </button>
+        <button type="button" class="preset-btn" data-prompt="1985 retro 2D animation style, purple and turquoise sky in a parallel dimension, swirling glowing portal ring spinning slowly, floating luminous dust particles, clean outlines, smooth motion">
+          Bölüm 15: Geçit Halkası
+        </button>
+      </div>
+
+      <!-- İstem Kutusu -->
+      <label for="promptInput">2. Hareket İstemi (İngilizce önerilir)</label>
+      <textarea
+        id="promptInput"
+        placeholder="Karakterin nasıl hareket etmesini istediğini yaz..."
+      ></textarea>
+
+      <!-- Model ve Süre -->
+      <div class="row">
+        <div>
+          <label for="modelSelect">Video Motoru</label>
+          <select id="modelSelect">
+            <option value="fal-ai/wan-i2v">Wan 2.1 I2V (Hızlı & Ekonomik)</option>
+            <option value="fal-ai/kling-video/v1.6/standard/image-to-video">Kling 1.6 Standard</option>
+          </select>
+        </div>
+        <div>
+          <label for="ratioSelect">En-Boy Oranı</label>
+          <select id="ratioSelect">
+            <option value="16:9">16:9 (Geniş Ekran)</option>
+            <option value="9:16">9:16 (Dikey / TikTok)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="generateBtn">
+        ✨ Animasyonu Oluştur
+      </button>
+
+      <div class="status" id="statusBox"></div>
     </div>
-  </header>
 
-  <main>
-    <div class="grid" id="icerikGrid"></div>
-  </main>
-
-  <div class="modal-arka" id="detayModal">
-    <div class="modal-kutu">
-      <button type="button" class="kapat-btn" id="kapatBtn">X</button>
-      <div class="etiket" id="modalTur"></div>
-      <h2 id="modalBaslik"></h2>
-      <p id="modalOzet"></p>
-      <div class="bolum-not" id="modalBilgi"></div>
+    <!-- Çıktı Videosu -->
+    <div class="card video-wrap" id="videoWrap">
+      <label>Üretilen Sahne Klibi</label>
+      <video id="resultVideo" controls playsinline loop></video>
+      <a id="downloadLink" class="btn-download" href="#" download="medusa-sahne.mp4">
+        ⬇️ Videoyu Telefona İndir
+      </a>
     </div>
   </div>
 
   <script>
-    const ICERIKLER = [
-      {
-        ad: "Örümcek-Adam: Örümcek Evreninde",
-        tur: "Çizgi Film",
-        yil: "2018",
-        afis: "https://image.tmdb.org/t/p/w500/iiZZdoqEYBv6id8su7ImL0oCbD0.jpg",
-        ozet: "Miles Morales, çoklu evrenin açılmasıyla farklı boyutlardan gelen Örümcek-Adamlarla bir araya gelir.",
-        bilgi: "Tür: Animasyon / Aksiyon • Süre: 117 dk"
-      },
-      {
-        ad: "WALL-E",
-        tur: "Çizgi Film",
-        yil: "2008",
-        afis: "https://image.tmdb.org/t/p/w500/hbhB0yW1ZB38csKpRTpXYGOXMK2.jpg",
-        ozet: "Terk edilmiş Dünya'da çöp toplayan küçük robot WALL-E, keşif robotu EVE ile uzay macerasına çıkar.",
-        bilgi: "Tür: Animasyon / Bilim Kurgu • Süre: 98 dk"
-      },
-      {
-        ad: "Kung Fu Panda",
-        tur: "Çizgi Film",
-        yil: "2008",
-        afis: "https://image.tmdb.org/t/p/w500/wWt4JYXTg5k3gGKvja566FfBnz3.jpg",
-        ozet: "Sakar ve kung fu hayranı panda Po, beklenmedik şekilde Ejderha Savaşçısı seçilir.",
-        bilgi: "Tür: Animasyon / Komedi • Süre: 92 dk"
-      },
-      {
-        ad: "Ruhların Kaçışı",
-        tur: "Çizgi Film",
-        yil: "2001",
-        afis: "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
-        ozet: "Gizemli dünyaya giren Chihiro, ailesini kurtarmak için ruhlar hamamında çalışmaya başlar.",
-        bilgi: "Tür: Anime / Fantastik • Süre: 125 dk"
-      },
-      {
-        ad: "Avatar: Son Havabükücü",
-        tur: "Çizgi Dizi",
-        yil: "2005",
-        afis: "https://image.tmdb.org/t/p/w500/cHFZA8Tlv03nKTGXRoQsyZUXmLw.jpg",
-        ozet: "Dört elementi bükebilen son Avatar Aang, Ateş Ulusu'nun savaşına son vermek için yola çıkar.",
-        bilgi: "3 Sezon • 61 Bölüm"
-      },
-      {
-        ad: "Rick and Morty",
-        tur: "Çizgi Dizi",
-        yil: "2013",
-        afis: "https://image.tmdb.org/t/p/w500/gdIrmftixw44tTO9Y3ly3u65K7T.jpg",
-        ozet: "Dahi ama alkolik bilim insanı Rick ile torunu Morty, farklı boyutlarda tehlikeli maceralara atılır.",
-        bilgi: "Bilim Kurgu / Komedi • Çok Sezonlu Dizi"
-      },
-      {
-        ad: "Adventure Time",
-        tur: "Çizgi Dizi",
-        yil: "2010",
-        afis: "https://image.tmdb.org/t/p/w500/qk3eQ8jW5g0f0wY6n7S5f9t1Z8M.jpg",
-        ozet: "Finn ve sihirli köpeği Jake, Ooo Diyarı'nda garip yaratıklar ve maceralarla karşılaşır.",
-        bilgi: "Fantastik / Macera • 10 Sezon"
-      },
-      {
-        ad: "Regular Show",
-        tur: "Çizgi Dizi",
-        yil: "2010",
-        afis: "https://image.tmdb.org/t/p/w500/m1m0g0k6m5p5w2x9y4z7a1b3c5d.jpg",
-        ozet: "Park görevlisi alakarga Mordecai ve rakun Rigby'nin sıradan bir iş gününün nasıl absürt olaylara dönüştüğünü anlatır.",
-        bilgi: "Komedi / Fantastik • 8 Sezon"
-      }
-    ];
+    const apiKeyInput = document.getElementById("apiKey");
+    const uploadBox = document.getElementById("uploadBox");
+    const imageInput = document.getElementById("imageInput");
+    const previewImg = document.getElementById("previewImg");
+    const uploadText = document.getElementById("uploadText");
+    const promptInput = document.getElementById("promptInput");
+    const modelSelect = document.getElementById("modelSelect");
+    const ratioSelect = document.getElementById("ratioSelect");
+    const generateBtn = document.getElementById("generateBtn");
+    const statusBox = document.getElementById("statusBox");
+    const videoWrap = document.getElementById("videoWrap");
+    const resultVideo = document.getElementById("resultVideo");
+    const downloadLink = document.getElementById("downloadLink");
 
-    let seciliTur = "Tümü";
-    const grid = document.getElementById("icerikGrid");
-    const aramaKutusu = document.getElementById("aramaKutusu");
-    const sekmeBtnler = document.querySelectorAll("#sekmeListesi button");
-    const modal = document.getElementById("detayModal");
-    const kapatBtn = document.getElementById("kapatBtn");
+    let imageBase64 = "";
 
-    function listele() {
-      const aranan = aramaKutusu.value.trim().toLowerCase();
-      const sonuclar = ICERIKLER.filter(item => {
-        const turUygun = seciliTur === "Tümü" || item.tur === seciliTur;
-        const adUygun = !aranan || item.ad.toLowerCase().includes(aranan);
-        return turUygun && adUygun;
+    // Kayıtlı API anahtarını yükle
+    const savedKey = localStorage.getItem("medusa_fal_key");
+    if (savedKey) apiKeyInput.value = savedKey;
+
+    apiKeyInput.addEventListener("input", () => {
+      localStorage.setItem("medusa_fal_key", apiKeyInput.value.trim());
+    });
+
+    // Hazır sahne butonları
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        promptInput.value = btn.getAttribute("data-prompt");
       });
+    });
 
-      if (!sonuclar.length) {
-        grid.innerHTML = "<p>Aramaya uygun çizgi film veya dizi bulunamadı.</p>";
+    // Görsel yükleme ve Base64 çevirme
+    uploadBox.addEventListener("click", () => imageInput.click());
+
+    imageInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        imageBase64 = reader.result;
+        previewImg.src = imageBase64;
+        previewImg.style.display = "block";
+        uploadText.textContent = "✅ Görsel yüklendi (değiştirmek için dokun)";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function showStatus(msg) {
+      statusBox.style.display = "block";
+      statusBox.textContent = msg;
+    }
+
+    async function sleep(ms) {
+      return new Promise((r) => setTimeout(r, ms));
+    }
+
+    generateBtn.addEventListener("click", async () => {
+      const apiKey = apiKeyInput.value.trim();
+      const prompt = promptInput.value.trim();
+      const model = modelSelect.value;
+      const aspect_ratio = ratioSelect.value;
+
+      if (!apiKey) {
+        alert("Lütfen önce fal.ai API anahtarını gir kanka.");
+        return;
+      }
+      if (!imageBase64) {
+        alert("Lütfen önce bir karakter veya sahne görseli yükle.");
+        return;
+      }
+      if (!prompt) {
+        alert("Lütfen hareket istemini yaz veya hazır butonlardan birini seç.");
         return;
       }
 
-      grid.innerHTML = sonuclar.map((item, idx) => `
-        <div class="kart" data-idx="${idx}">
-          <img src="${item.afis}" alt="${item.ad}" loading="lazy">
-          <div class="kart-bilgi">
-            <div class="etiket">${item.tur}</div>
-            <div class="ad">${item.ad}</div>
-            <div class="yil">${item.yil}</div>
-          </div>
-        </div>
-      `).join("");
+      generateBtn.disabled = true;
+      videoWrap.style.display = "none";
+      showStatus("⏳ Sahne kuyruğa gönderiliyor...");
 
-      document.querySelectorAll(".kart").forEach(kart => {
-        kart.addEventListener("click", () => {
-          const secilen = sonuclar[Number(kart.dataset.idx)];
-          document.getElementById("modalTur").textContent = `${secilen.tur} • ${secilen.yil}`;
-          document.getElementById("modalBaslik").textContent = secilen.ad;
-          document.getElementById("modalOzet").textContent = secilen.ozet;
-          document.getElementById("modalBilgi").textContent = secilen.bilgi;
-          modal.classList.add("acik");
+      try {
+        const submitRes = await fetch(`https://queue.fal.run/${model}`, {
+          method: "POST",
+          headers: {
+            "Authorization": `Key ${apiKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            prompt: prompt,
+            image_url: imageBase64,
+            aspect_ratio: aspect_ratio
+          })
         });
-      });
-    }
 
-    sekmeBtnler.forEach(btn => {
-      btn.addEventListener("click", () => {
-        sekmeBtnler.forEach(b => b.classList.remove("aktif"));
-        btn.classList.add("aktif");
-        seciliTur = btn.dataset.tur;
-        listele();
-      });
+        if (!submitRes.ok) {
+          const errText = await submitRes.text();
+          throw new Error(`İstek hatası (${submitRes.status}): ${errText}`);
+        }
+
+        const queueData = await submitRes.json();
+        const statusUrl = queueData.status_url;
+        const responseUrl = queueData.response_url;
+
+        if (!statusUrl || !responseUrl) {
+          throw new Error("Kuyruk adresi alınamadı. API anahtarını kontrol et.");
+        }
+
+        showStatus("🎬 Yapay zekâ sahneyi canlandırıyor... (30–90 sn sürebilir)");
+
+        while (true) {
+          await sleep(4000);
+          const checkRes = await fetch(statusUrl, {
+            headers: { "Authorization": `Key ${apiKey}` }
+          });
+          const checkData = await checkRes.json();
+
+          if (checkData.status === "COMPLETED") {
+            break;
+          } else if (checkData.status === "FAILED") {
+            throw new Error("Video üretimi başarısız oldu.");
+          } else {
+            showStatus(`⚙️ İşleniyor... Durum: ${checkData.status}`);
+          }
+        }
+
+        const finalRes = await fetch(responseUrl, {
+          headers: { "Authorization": `Key ${apiKey}` }
+        });
+        const finalData = await finalRes.json();
+        const videoUrl = finalData?.video?.url;
+
+        if (!videoUrl) {
+          throw new Error("Video bağlantısı döndürülmedi.");
+        }
+
+        resultVideo.src = videoUrl;
+        downloadLink.href = videoUrl;
+        videoWrap.style.display = "flex";
+        showStatus("✅ Sahne hazır! Aşağıdan izleyip indirebilirsin.");
+      } catch (err) {
+        showStatus(`❌ Hata: ${err.message}`);
+      } finally {
+        generateBtn.disabled = false;
+      }
     });
-
-    aramaKutusu.addEventListener("input", listele);
-    kapatBtn.addEventListener("click", () => modal.classList.remove("acik"));
-    modal.addEventListener("click", e => {
-      if (e.target === modal) modal.classList.remove("acik");
-    });
-
-    listele();
   </script>
-
 </body>
 </html>
